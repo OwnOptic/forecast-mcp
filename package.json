@@ -1,0 +1,58 @@
+{
+  "name": "forecast-mcp",
+  "version": "0.1.0",
+  "description": "Give your AI a Monte Carlo forecasting engine: probabilistic project timelines, cost ranges, and 'when will it be done' delivery forecasts. Fully local, no API keys.",
+  "type": "module",
+  "bin": {
+    "forecast-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "inspect": "npm run build && npx @modelcontextprotocol/inspector node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "monte-carlo",
+    "forecasting",
+    "estimation",
+    "project-management",
+    "pert",
+    "probabilistic",
+    "planning",
+    "ai-tools"
+  ],
+  "author": "Elliot Margot (OwnOptic)",
+  "license": "MIT",
+  "homepage": "https://github.com/OwnOptic/forecast-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OwnOptic/forecast-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OwnOptic/forecast-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

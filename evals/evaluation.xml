@@ -1,0 +1,49 @@
+<evaluation>
+  <!--
+    Evaluations for forecast-mcp. Each question is independent, read-only, and
+    has a single stable answer verifiable by string comparison. Because every
+    tool defaults to a fixed seed, simulation results are reproducible; most
+    answers here rely on analytical (pert_estimate) or categorical outputs so
+    they are robust to implementation detail.
+  -->
+  <qa_pair>
+    <question>Using pert_estimate with the tasks design (optimistic 2, mostLikely 4, pessimistic 8), build (5, 10, 30), and test (1, 3, 6), what is the project mean duration in days, rounded to the nearest whole number?</question>
+    <answer>20</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>For those same three tasks (design 2/4/8, build 5/10/30, test 1/3/6), what is the project standard deviation reported by pert_estimate, in days rounded to one decimal place?</question>
+    <answer>4.4</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Running sensitivity_analysis on the tasks design (2/4/8), build (5/10/30), and test (1/3/6), which task is the single largest driver of the total uncertainty?</question>
+    <answer>build</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Running sensitivity_analysis on the tasks design (2/4/8), build (5/10/30), and test (1/3/6), which task is the smallest driver of the total uncertainty?</question>
+    <answer>test</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Using forecast_completion with throughput history [4, 5, 6, 5, 4, 6] and a backlog of 40 items, how many periods does the P50 (median) forecast require to clear the backlog?</question>
+    <answer>8</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Using forecast_completion with throughput history [4, 5, 6, 5, 4, 6], a backlog of 40 items, a start date of 2026-07-13, and 14 calendar days per period, what is the P50 completion date (YYYY-MM-DD)?</question>
+    <answer>2026-11-02</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Using pert_estimate on the tasks design (2/4/8), build (5/10/30), and test (1/3/6), what duration in days is achievable at the 95% confidence level, rounded to the nearest whole number?</question>
+    <answer>27</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many forecasting tools does the forecast-mcp server expose?</question>
+    <answer>5</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Using pert_estimate on cost line items licenses (optimistic 1000, mostLikely 1500, pessimistic 3000) and services (5000, 8000, 15000), what is the project mean cost, rounded to the nearest 100?</question>
+    <answer>10300</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Using forecast_duration on the tasks design (2/4/8), build (5/10/30), and test (1/3/6) with a target of 25 days, what is the probability of finishing within the target, expressed as a percentage rounded to the nearest 5 percent?</question>
+    <answer>85</answer>
+  </qa_pair>
+</evaluation>

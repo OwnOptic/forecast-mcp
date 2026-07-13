@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "forecast": {
+      "command": "npx",
+      "args": ["-y", "forecast-mcp"]
+    }
+  }
+}
