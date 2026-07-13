@@ -67,6 +67,47 @@ You can also override the distribution per item.
 
 Every tool accepts an optional `seed` and **defaults to a fixed seed**, so the same inputs always produce the same forecast. Change the seed to explore alternate random streams.
 
+## Deploying remotely (Streamable HTTP)
+
+`npx forecast-mcp` is stdio-only, which is fine for a local client but can't be reached over a network. The same binary also speaks [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http), so it can run as a standalone deployable service (Docker, Render, Fly, Railway, Cloud Run, a VM, etc.) that any remote MCP client can call.
+
+**One entry point, two transports** - `node dist/index.js` picks the transport at runtime:
+
+- No `PORT` and no `MCP_TRANSPORT` set -> **stdio** (the default, used by `npx forecast-mcp`).
+- `PORT` set (most PaaS platforms set this automatically), or `MCP_TRANSPORT=http` -> **Streamable HTTP**, served at `POST /mcp`, with a `GET /healthz` health check.
+
+The HTTP server is **stateless**: every request builds a fresh server instance (`sessionIdGenerator: undefined`, the pattern the MCP SDK recommends for this case). That's safe here because every forecast-mcp tool is a pure function - there is no session state to preserve between requests, so nothing is lost by not keeping one.
+
+### Run it locally over HTTP
+
+```bash
+npm run build
+npm run start:http   # MCP_TRANSPORT=http PORT=3000 node dist/index.js
+curl http://localhost:3000/healthz
+```
+
+### Docker
+
+```bash
+docker build -t forecast-mcp .
+docker run -p 3000:3000 forecast-mcp
+```
+
+The image always runs in HTTP mode (that is the point of containerizing it); most platforms inject their own `PORT` at deploy time, which overrides the image's default of 3000.
+
+### Environment variables (HTTP mode only)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` | Port to listen on. Setting this alone is enough to switch to HTTP mode. |
+| `MCP_TRANSPORT` | (unset) | Set to `http` to force HTTP mode even without `PORT`. |
+| `HOST` | `0.0.0.0` | Interface to bind. |
+| `MCP_ALLOWED_HOSTS` | (unset) | Comma-separated list of allowed `Host` header values, for DNS-rebinding protection when binding to a non-localhost address. |
+
+### Security note
+
+These tools are read-only pure computations with no filesystem, network, or credential access, so the blast radius of an unauthenticated call is low. Still, the server itself has no built-in authentication - if you expose it beyond a trusted network, put it behind a reverse proxy or gateway that handles auth, and set `MCP_ALLOWED_HOSTS` to suppress the DNS-rebinding warning.
+
 ## Examples
 
 **`forecast_duration`**
