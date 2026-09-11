@@ -9,7 +9,7 @@ Fields below match the live form exactly.
 | **Short Description** | `Give your AI a Monte Carlo forecasting engine: probabilistic project timelines, cost ranges, and "when will it be done" delivery forecasts. Fully local, no API keys.` |
 | **Link (GitHub or docs)** | `https://github.com/OwnOptic/forecast-mcp` |
 | **Category** | `Productivity`  *(alternative: `Development`)* |
-| **Contact Email** | `elliottus12@gmail.com`  *(or the professional `emargot@witivio.com` - your call)* |
+| **Contact Email** | `elliottus12@gmail.com` |
 
 ## Notes
 - The description is ~180 characters; if the field caps shorter, trim to:
